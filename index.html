@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>언어재활사를 위한 교육청 무료자료 허브 · 언어엔</title>
+<style>
+:root{
+  --cream:#FAF7F1; --cream-2:#F3EEE4; --card:#FFFFFF;
+  --sage:#5F7A66; --sage-dark:#42584A; --sage-soft:#E5ECE3;
+  --terra:#C07A5B; --terra-dark:#9C5C40; --terra-soft:#F7E7DC;
+  --ink:#2B302B; --ink-2:#474D46; --muted:#73796F; --line:#E7DFD1;
+  --amber-bg:#FBF0D9; --amber-ink:#7A5A17;
+  --shadow:0 1px 2px rgba(60,50,35,.05), 0 8px 22px rgba(60,50,35,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","NanumSquareRound","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.55; letter-spacing:-.01em;
+}
+button,input,textarea{font:inherit; color:inherit}
+a{color:var(--sage-dark)}
+.wrap{width:100%; max-width:1240px; margin:0 auto; padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* header */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(900px 320px at 88% -40%, rgba(192,122,91,.20), transparent 62%),
+    radial-gradient(700px 300px at 6% 0%, rgba(95,122,102,.22), transparent 60%),
+    linear-gradient(180deg,#F5F0E6 0%, var(--cream) 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero .wrap{padding-top:34px; padding-bottom:26px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; margin:0 0 10px; font-size:13px; font-weight:700; color:var(--sage-dark); letter-spacing:.02em}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--terracotta, #C07A5B); display:inline-block}
+h1{margin:0; font-size:clamp(24px, 3.4vw, 38px); line-height:1.24; font-weight:800; letter-spacing:-.03em; color:#26302a; word-break:keep-all}
+.sub{margin:12px 0 0; max-width:760px; color:var(--ink-2); font-size:15px; word-break:keep-all}
+.hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600; background:#fff; border:1px solid var(--line); color:var(--ink-2)}
+.pill strong{color:var(--sage-dark)}
+
+/* toolbar */
+main{padding-bottom:10px}
+.toolbar{background:rgba(250,247,241,.93); border-bottom:1px solid var(--line); padding:12px 0 10px}
+.search-row{display:flex; gap:10px; align-items:center}
+.search-box{position:relative; flex:1; min-width:0}
+.search-box svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none}
+#q{width:100%; padding:13px 44px 13px 42px; border-radius:14px; border:1.5px solid var(--line); background:#fff; font-size:15.5px; outline:none; transition:border-color .15s, box-shadow .15s}
+#q:focus{border-color:var(--sage); box-shadow:0 0 0 4px rgba(95,122,102,.14)}
+#q::placeholder{color:#9aa096}
+.clear-btn{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%; border:0; background:var(--cream-2); color:var(--ink-2); cursor:pointer; display:none; font-size:15px; line-height:1}
+.clear-btn.show{display:block}
+.count{font-size:13px; color:var(--muted); white-space:nowrap}
+@media (max-width:640px){ .count{display:none} }
+
+.tabs{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+.tab{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s,border-color .15s, transform .1s}
+.tab:hover{border-color:#cfc6b5}
+.tab .cnt{font-size:11.5px; font-weight:700; color:var(--muted); background:var(--cream-2); border-radius:999px; padding:1px 6px}
+.tab[aria-selected="true"]{background:var(--sage); border-color:var(--sage); color:#fff; box-shadow:0 4px 10px rgba(95,122,102,.25)}
+.tab[aria-selected="true"] .cnt{background:rgba(255,255,255,.22); color:#fff}
+.tab.fav[aria-selected="true"]{background:var(--terra); border-color:var(--terra); box-shadow:0 4px 10px rgba(192,122,91,.25)}
+
+.filters{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; margin-top:10px}
+.fgroup{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.flabel{font-size:12px; font-weight:700; color:var(--muted); margin-right:2px}
+.chip{padding:5px 10px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--ink-2); font-size:12.5px; font-weight:600; cursor:pointer; transition:all .15s}
+.chip:hover{border-color:#cfc6b5; background:#fff}
+.chip[aria-pressed="true"]{background:var(--terra-soft); border-color:var(--terra); color:var(--terra-dark)}
+.reset{border:0; background:none; color:var(--sage-dark); font-size:12.5px; font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:4px 2px; display:none}
+.reset.show{display:inline}
+.to-top{position:fixed; right:16px; bottom:18px; z-index:40; display:none; align-items:center; gap:6px; padding:11px 15px; border-radius:999px; border:0; background:var(--sage-dark); color:#fff; font-size:13px; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(60,50,35,.25)}
+.to-top.show{display:inline-flex}
+.to-top:hover{background:#34463a}
+@media (max-width:720px){
+  .tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px; margin-right:-16px; padding-right:16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+  .hero .wrap{padding-top:22px; padding-bottom:18px}
+  .search-row .count{display:none}
+  .pill{padding:5px 10px; font-size:11.5px}
+  .hero-meta{gap:6px; margin-top:12px}
+  .sub{font-size:14px}
+}
+
+/* recent */
+.recent{display:none; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0 0; font-size:12.5px; color:var(--muted)}
+.recent.show{display:flex}
+.recent a{display:inline-flex; align-items:center; gap:5px; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:4px 10px; border-radius:999px; background:var(--sage-soft); color:var(--sage-dark); text-decoration:none; font-weight:600}
+.recent a:hover{background:#d6e2d4}
+
+/* grid */
+.section-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:22px 0 12px}
+.section-head h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em}
+.section-head .hint{font-size:12.5px; color:var(--muted)}
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:16px}
+@media (max-width:720px){ .grid{grid-template-columns:1fr} .wrap{padding:0 16px} }
+
+.card{
+  position:relative; display:flex; flex-direction:column; gap:9px;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:17px 17px 15px; box-shadow:var(--shadow); transition:transform .16s ease, box-shadow .16s ease, border-color .16s;
+  min-width:0;
+}
+.card:hover{transform:translateY(-2px); box-shadow:0 2px 4px rgba(60,50,35,.05), 0 14px 30px rgba(60,50,35,.10); border-color:#dcd3c2}
+.card.flash{animation:flash 1.1s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(192,122,91,.65)} 100%{box-shadow:0 0 0 14px rgba(192,122,91,0)}}
+.card-top{display:flex; align-items:center; gap:8px; padding-right:36px; min-width:0}
+.badge{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:8px; font-size:11.5px; font-weight:800; white-space:nowrap; flex:none}
+.badge .ic{font-size:11px}
+.org{font-size:12px; color:var(--muted); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.star{position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:16px; line-height:1; color:#c9c1b2; display:flex; align-items:center; justify-content:center; transition:all .15s}
+.star:hover{border-color:var(--terra); transform:scale(1.06)}
+.star[aria-pressed="true"]{color:#fff; background:var(--terra); border-color:var(--terra)}
+.card h3{margin:0; font-size:17px; line-height:1.38; font-weight:800; letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere}
+.card p.desc{margin:0; font-size:13.8px; line-height:1.62; color:var(--ink-2); word-break:keep-all}
+.tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:1px}
+.tag{font-size:11px; font-weight:600; color:var(--muted); background:var(--cream); border:1px solid var(--line); border-radius:6px; padding:2px 7px; white-space:nowrap}
+.card-note{margin:0; font-size:11.5px; color:var(--amber-ink); background:var(--amber-bg); border-radius:8px; padding:5px 8px}
+.card-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:6px; flex-wrap:wrap}
+.badges{display:flex; gap:5px; flex-wrap:wrap}
+.mini{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap}
+.mini.free{background:var(--sage); color:#fff}
+.mini.login-no{background:var(--sage-soft); color:var(--sage-dark)}
+.mini.login-yes{background:var(--terra-soft); color:var(--terra-dark)}
+.mini.login-chk{background:var(--amber-bg); color:var(--amber-ink)}
+.open{
+  display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:11px;
+  background:var(--sage); color:#fff !important; font-size:13px; font-weight:800; text-decoration:none;
+  box-shadow:0 4px 10px rgba(95,122,102,.24); transition:background .15s, transform .1s; white-space:nowrap;
+}
+.open:hover{background:var(--sage-dark); transform:translateY(-1px)}
+.open .arrow{font-size:13px}
+
+.empty{display:none; text-align:center; padding:54px 16px; color:var(--muted)}
+.empty.show{display:block}
+.empty .big{font-size:38px; margin-bottom:8px}
+.empty strong{display:block; color:var(--ink-2); font-size:16px; margin-bottom:4px}
+
+/* footer */
+footer{margin-top:38px; border-top:1px solid var(--line); background:linear-gradient(180deg,#F6F1E7, #F1EBDD)}
+footer .wrap{padding:28px 24px 40px}
+.foot-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:26px}
+@media (max-width:820px){ .foot-grid{grid-template-columns:1fr} }
+.foot-box{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px}
+.foot-box h2{margin:0 0 8px; font-size:15px; font-weight:800}
+.foot-box p{margin:0 0 8px; font-size:13px; line-height:1.65; color:var(--ink-2); word-break:keep-all}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:12.8px; color:var(--ink-2); margin:8px 0 0}
+.kv dt{font-weight:700; color:var(--muted)}
+.kv dd{margin:0}
+#noteText{width:100%; min-height:76px; resize:vertical; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13.5px; background:var(--cream); outline:none}
+#noteText:focus{border-color:var(--sage); box-shadow:0 0 0 3px rgba(95,122,102,.12); background:#fff}
+.note-actions{display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap}
+.btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 13px; font-size:13px; font-weight:700; cursor:pointer; color:var(--ink-2); transition:all .15s}
+.btn:hover{border-color:var(--sage); color:var(--sage-dark)}
+.btn.primary{background:var(--sage); border-color:var(--sage); color:#fff}
+.btn.primary:hover{background:var(--sage-dark); color:#fff}
+.btn.terra{background:var(--terra); border-color:var(--terra); color:#fff}
+.btn.terra:hover{background:var(--terra-dark); color:#fff}
+.notes-list{list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:8px}
+.notes-list li{background:var(--cream); border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:13px; position:relative}
+.notes-list .when{display:block; font-size:11px; color:var(--muted); margin-bottom:2px}
+.notes-list .del{position:absolute; top:6px; right:6px; border:0; background:none; color:var(--muted); cursor:pointer; font-size:13px; padding:2px 5px; border-radius:6px}
+.notes-list .del:hover{background:var(--cream-2); color:var(--terra-dark)}
+.notes-empty{font-size:12.5px; color:var(--muted); margin-top:10px}
+.saved-flash{font-size:12px; color:var(--sage-dark); font-weight:700; opacity:0; transition:opacity .25s}
+.saved-flash.show{opacity:1}
+.smallprint{font-size:11.5px; color:var(--muted); margin-top:16px; line-height:1.6}
+
+/* print */
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait; margin:13mm 12mm}
+  body{background:#fff; font-size:10pt}
+  .hero,.toolbar,.section-head,.grid,.empty,footer,.recent{display:none !important}
+  .wrap{padding:0; max-width:none}
+  #printArea{display:block !important}
+  #printArea h1{font-size:17pt; margin:0 0 4pt; letter-spacing:-.02em}
+  #printArea .pmeta{font-size:8.5pt; color:#555; margin:0 0 3pt}
+  #printArea .pnote{font-size:8pt; color:#555; margin:0 0 10pt; border-bottom:1.2pt solid #5F7A66; padding-bottom:6pt}
+  #printArea table{width:100%; border-collapse:collapse; font-size:8.3pt; line-height:1.35}
+  #printArea thead{display:table-header-group}
+  #printArea th{background:#EEF2EC !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; border:.6pt solid #8a9a8b; padding:4pt 4pt; text-align:left; font-size:8.3pt}
+  #printArea td{border:.6pt solid #b9c3b7; padding:4pt 4pt; vertical-align:top; word-break:keep-all}
+  #printArea td.url{font-size:7.3pt; word-break:break-all; font-family:Consolas,"Courier New",monospace; color:#333}
+  #printArea tr{page-break-inside:avoid}
+  #printArea .pfoot{font-size:7.6pt; color:#555; margin-top:8pt; border-top:.6pt solid #b9c3b7; padding-top:5pt}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>언어엔 · 수업 자료 창고</p>
+    <h1>언어재활사를 위한 교육청 무료자료 허브</h1>
+    <p class="sub">공식 교육청·공공기관 페이지로 바로 연결되며, 저작권은 각 발행 기관에 있습니다.</p>
+    <div class="hero-meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+          <label for="q" class="sr-only">자료 검색</label>
+          <input id="q" type="search" autocomplete="off" placeholder="자료명·키워드·기관 검색 (예: 인천, 한글, 문장제, 난독, AAC)">
+          <button class="clear-btn" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="count" id="count" aria-live="polite"></div>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="자료 영역"></nav>
+      <div class="filters" id="filters">
+        <div class="fgroup" data-group="ages"><span class="flabel">대상</span></div>
+        <div class="fgroup" data-group="forms"><span class="flabel">형태</span></div>
+        <button class="reset" id="reset" type="button">필터 초기화</button>
+      </div>
+      <div class="recent" id="recent" aria-label="최근 본 자료"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="listTitle">전체 자료</h2>
+      <span class="hint">⭐ 를 누르면 이 기기에 즐겨찾기가 저장됩니다</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <div class="big">🍃</div>
+      <strong>조건에 맞는 자료가 없어요</strong>
+      검색어나 필터를 바꿔 보세요.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <section class="foot-box" aria-labelledby="aboutH">
+        <h2 id="aboutH">저작권·출처 안내</h2>
+        <p>이 페이지는 교육청·교육부·국립특수교육원·공공기관이 <strong>공개 배포한 공식 페이지로 연결되는 링크 모음</strong>입니다. PDF 원본을 복제·재배포하지 않으며, 자료의 저작권은 각 발행 기관에 있습니다.</p>
+        <p>자료를 인쇄·배포·수정할 때는 해당 기관의 이용 조건(출처 표기, 비상업적 활용, 무단 배포 금지 등)을 먼저 확인해 주세요. AAC 상징(KAAC 등)은 별도 저작권 안내를 꼭 지켜야 합니다.</p>
+        <dl class="kv">
+          <dt>링크 검증 기준일</dt><dd id="verifyDate">2027-01-02 (KST)</dd>
+          <dt>수록 자료</dt><dd id="verifyStats"></dd>
+          <dt>저장 위치</dt><dd>즐겨찾기·최근 본 자료·제보 메모는 이 기기 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</dd>
+        </dl>
+        <p class="smallprint">※ 해외 클라우드 IP에서 접속 차단(WAF) 페이지가 떠 본문까지 확인하지 못한 2건(똑똑! 수학탐험대, 에듀넷 사회정서교육)은 교육부·기관 공식 안내로 주소를 교차 확인했습니다. 국내 기기·학교망에서 정상 접속됩니다.</p>
+        <div class="note-actions" style="margin-top:14px">
+          <button class="btn terra" id="printBtn" type="button">🖨 A4 추천 링크 목록 인쇄</button>
+          <span class="hint" style="font-size:12px;color:var(--muted)">현재 보고 있는 목록이 표로 인쇄됩니다 (QR 없음)</span>
+        </div>
+      </section>
+
+      <section class="foot-box" aria-labelledby="noteH">
+        <h2 id="noteH">죽은 링크 / 새 자료 제보 메모</h2>
+        <p>열리지 않는 링크, 주소가 바뀐 자료, 추가했으면 하는 공식 자료를 이 기기에 메모해 두세요.</p>
+        <label for="noteText" class="sr-only">제보 메모</label>
+        <textarea id="noteText" placeholder="예) 인천 알맹이 줄기2 링크가 바뀐 것 같아요 / ○○교육청 난독 자료 추가"></textarea>
+        <div class="note-actions">
+          <button class="btn primary" id="noteSave" type="button">메모 저장</button>
+          <span class="saved-flash" id="noteFlash">저장했어요 ✓</span>
+        </div>
+        <ul class="notes-list" id="notesList"></ul>
+        <p class="notes-empty" id="notesEmpty">아직 저장한 메모가 없어요.</p>
+      </section>
+    </div>
+  </div>
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+<button class="to-top" id="toTop" type="button">↑ 검색·필터</button>
+
+<script id="hubData" type="application/json">{"cats":[{"id":"hangul","label":"한글·해독","icon":"가","color":"#5F7A66"},{"id":"fluency","label":"유창성","icon":"🗣","color":"#C07A5B"},{"id":"literacy","label":"문해력","icon":"📚","color":"#7C6A9E"},{"id":"calc","label":"기초연산","icon":"➕","color":"#3F7C8C"},{"id":"wordmath","label":"문장제 수학","icon":"🧮","color":"#B07A2A"},{"id":"sel","label":"사회정서·느린학습자","icon":"🌱","color":"#B35C74"},{"id":"dyslexia","label":"난독·특수교육","icon":"🧩","color":"#4F6D9A"},{"id":"aac","label":"AAC·보완대체의사소통","icon":"💬","color":"#2F8A7E"},{"id":"cognition","label":"인지·사고력·시지각","icon":"🧠","color":"#8A5A44"},{"id":"speech","label":"조음·음운·언어발달","icon":"👄","color":"#A0563F"}],"ages":["미취학","초등 저","초등 고","중등+","교사·보호자"],"forms":["웹진단·앱","PDF·자료집","자료실","영상"],"items":[{"id":"h01","cat":"hangul","org":"제주특별자치도교육청","title":"찬찬한글 학생용 자료","desc":"소리 중심으로 모음→자음→받침을 차근차근 익히는 한글 해득 프로그램. 해독이 막힌 아이의 시작 단계를 잡을 때 먼저 꺼내는 교재입니다.","kw":"찬찬한글 한글해득 해독 파닉스 모음 자음 받침 저학년 제주","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.jje.go.kr/learn/board/view.jje?boardId=BBS_0000735&dataSid=1118482&menuCd=DOM_000002003001000000&paging=ok&startPage=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"h02","cat":"hangul","org":"제주특별자치도교육청","title":"트멍배움 한글쓰기 워크북","desc":"한글을 아직 다 못 뗀 초1~2 학생을 위한 쓰기 보충 자료. 낱자 쓰기에서 받아쓰기로 넘어가기 전 단계에 쓰기 좋습니다.","kw":"트멍배움 한글쓰기 쓰기 워크북 한글미해득 초1 초2 제주","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.jje.go.kr/learn/board/view.jje?boardId=BBS_0000735&dataSid=1118480&menuCd=DOM_000002003001000000&paging=ok&startPage=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"h03","cat":"hangul","org":"경상남도교육청","title":"아이좋아 한글쓰기 (2025 개정·인쇄용)","desc":"1학년 한글 책임교육 도움자료. 자모 쓰기부터 체계적으로 구성돼 그대로 인쇄해 수업·가정 지도에 쓸 수 있습니다.","kw":"아이좋아 한글쓰기 경남 한글책임교육 1학년 인쇄용 자모","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.gne.go.kr/helpschool/user/bbs/BD_selectBbs.do?q_bbsDocNo=2819588&q_bbsSn=1179","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"h04","cat":"hangul","org":"충청남도교육청 온채움","title":"온채움 1~2학년 기초학력 지도자료 (한글미해득·첫걸음 수학)","desc":"한글 미해득 지도자료와 첫걸음 수학을 학년·학기·단원별로 모아 둔 자료실. 한글과 기초수학을 한 곳에서 찾습니다.","kw":"온채움 충남 한글미해득 첫걸음 수학 1학년 2학년 기초학력 지도자료","ages":["초등 저","교사·보호자"],"forms":["자료실","PDF·자료집"],"login":"불필요","url":"https://onbaiscm.cne.go.kr/onchaeum/library2","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"h05","cat":"hangul","org":"인천광역시교육청 기초학력지원센터","title":"인천광역시교육청 기초학력지원센터","desc":"난독증 가이드북, 문해력·수리력 통합연수 자료, 경계선지능 자료까지 모인 센터 사이트. 인천 자료를 찾을 때 첫 관문입니다.","kw":"인천 기초학력지원센터 문해력 수리력 통합연수 난독 경계선지능","ages":["교사·보호자","초등 저","초등 고"],"forms":["자료실"],"login":"불필요","url":"https://www.ice-basics.kr/","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"h06","cat":"hangul","org":"서울특별시교육청 서울학습도움센터","title":"서울학습도움센터 기초학습(3R) 자료","desc":"읽기·쓰기·셈하기(3R) 기초학습 교재를 모은 게시판. 초등기초읽기, 찾아가는 학습상담 개발교재, 기초수학 교재가 있습니다.","kw":"서울학습도움센터 기초학습 3R 읽기 쓰기 셈하기 기초수학 초등기초읽기","ages":["초등 저","교사·보호자"],"forms":["자료실","PDF·자료집"],"login":"불필요","url":"https://s-iam.sen.go.kr/threeRs/getList.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"f01","cat":"fluency","org":"강원특별자치도교육청","title":"모두 함께, 술술 읽기 (읽기 유창성 학습 플랫폼)","desc":"읽기 유창성 평가·교재·시범 읽기를 한 곳에. 학급 단위로 유창성을 점검하고 1:1 지도 계획을 세울 때 유용합니다.","kw":"유창성 술술 읽기 강원 강원특별자치도교육청 평가 시범읽기 교재","ages":["초등 저","초등 고","교사·보호자"],"forms":["웹진단·앱","영상"],"login":"필요","url":"https://sulsul.gwe.go.kr/guide/korean","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"f02","cat":"fluency","org":"인천광역시교육청 학습종합클리닉센터","title":"인천 유창성 학습 플랫폼 (알맹이 읽기·토닥토닥 수 연산)","desc":"읽기 유창성 「알맹이」와 수 연산 유창성 「토닥토닥」 교재를 e-book으로 보거나 PDF로 내려받는 플랫폼. 하루 10~15분 단위 지도에 맞춰져 있습니다.","kw":"인천 유창성 학습플랫폼 알맹이 읽기 토닥토닥 연산 e-book","ages":["초등 저","초등 고","교사·보호자"],"forms":["웹진단·앱","PDF·자료집"],"login":"불필요","url":"http://ice-clinic2.kr/landing/landing_02.php","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"f03","cat":"fluency","org":"인천광역시교육청 학습종합클리닉센터","title":"2026 읽기·연산 유창성 교재(알맹이·토닥토닥) 안내","desc":"유창성 교재의 구성과 활용법을 정리한 공지. 새 학기 자료를 내려받기 전에 어떤 교재를 쓸지 고르는 길잡이입니다.","kw":"인천 알맹이 토닥토닥 유창성 교재 안내 2026 읽기 연산","ages":["교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://www.ice-clinic.kr/bbs/board2/2021984","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"f04","cat":"fluency","org":"제주특별자치도교육청","title":"읽기 유창성과 독해력 향상을 위한 읽기 검사지 (KICE Reading Inventory)","desc":"읽기 유창성과 독해력을 함께 볼 수 있는 검사지. 지도 전후의 변화를 확인하거나 부모 상담 자료로 쓰기 좋습니다.","kw":"읽기 검사지 유창성 독해력 KICE Reading Inventory 제주 검사","ages":["초등 고","중등+","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.jje.go.kr/learn/board/view.jje?boardId=BBS_0000735&dataSid=1151695&menuCd=DOM_000002003001000000&paging=ok&startPage=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"f05","cat":"fluency","org":"함께학교(교육부·EBS)","title":"모두 함께 술술 읽기 1~3학년 교재 (강원교육청 개발)","desc":"학년별 30차시 읽기 유창성 프로그램. 독서 경험이 적거나 읽기가 느린 아이에게 하루 10분, 주 3회 활용하도록 안내합니다.","kw":"술술 읽기 1학년 2학년 3학년 유창성 교재 함께학교 강원 30차시","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.togetherschool.go.kr/togetherTalkTalk/shareInformation/detailView?pstId=37131","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"l01","cat":"literacy","org":"제주특별자치도교육청","title":"제주 자료마당 > 문해력 자료실","desc":"찬찬한글·트멍배움·국어탄탄·읽기 검사지까지 제주교육청 문해력 자료를 한 게시판에서 봅니다.","kw":"제주 문해력 자료실 자료마당 국어 읽기 한글","ages":["초등 저","초등 고","교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://www.jje.go.kr/learn/board/list.jje?boardId=BBS_0000735&menuCd=DOM_000002003001000000&paging=ok&startPage=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"l02","cat":"literacy","org":"제주특별자치도교육청","title":"탐나는 국어탄탄 2","desc":"읽기 이해·어휘를 다지는 국어 보충 교재. 글을 읽고 내용을 파악하는 힘이 약한 아이의 단계별 지도에 씁니다.","kw":"탐나는 국어탄탄 2 제주 국어 문해력 독해 어휘 보충","ages":["초등 고","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.jje.go.kr/learn/board/view.jje?boardId=BBS_0000735&dataSid=1187465&menuCd=DOM_000002003001000000&paging=ok&startPage=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"l03","cat":"literacy","org":"서울특별시교육청 서울학습진단성장센터(서울학습도움센터)","title":"서울학습진단성장센터 · 서울학습도움센터 (통합 자료 포털)","desc":"난독·경계선지능·학습전략·교과학습 자료를 한곳에 모은 센터 포털. 서울 지역 아이 지도 자료를 찾을 때 가장 먼저 봅니다.","kw":"서울학습도움센터 서울학습진단성장센터 문해력 자료실 포털","ages":["교사·보호자","초등 저","초등 고","중등+"],"forms":["자료실"],"login":"불필요","url":"https://s-iam.sen.go.kr/user/index.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"l04","cat":"literacy","org":"국립어린이청소년도서관","title":"책 읽기 활용 독서활동 매뉴얼","desc":"그림책별로 읽기 전후 활동을 정리한 매뉴얼. 책을 매개로 질문하고 표현하는 활동을 바로 꺼내 쓸 수 있습니다.","kw":"국립어린이청소년도서관 독서활동 매뉴얼 그림책 독서 책읽기","ages":["미취학","초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.nlcy.go.kr/NLCY/contents/C30206020000.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"l05","cat":"literacy","org":"국립어린이청소년도서관","title":"책 읽어주세요 오디오북","desc":"성우와 작가가 그림책을 읽어 주는 오디오북. 듣기 이해와 이야기 흐름 익히기, 읽기 모델링에 활용합니다.","kw":"오디오북 그림책 낭독 국립어린이청소년도서관 듣기 이야기","ages":["미취학","초등 저","교사·보호자"],"forms":["영상"],"login":"불필요","url":"https://www.nlcy.go.kr/NLCY/contents/C30201070000.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"m01","cat":"calc","org":"한국교육학술정보원(KERIS)·교육부","title":"똑똑! 수학탐험대","desc":"AI가 학습 결과를 진단해 맞춤 활동을 추천하는 초등 수학 앱·웹. 디지털 교구와 자유활동 게임으로 연산 원리를 익힙니다.","kw":"똑똑 수학탐험대 toctocmath KERIS AI 초등수학 연산 교구","ages":["초등 저","초등 고"],"forms":["웹진단·앱"],"login":"필요","url":"https://www.toctocmath.kr/","note":"해외 IP 차단(WAF)으로 본문 확인 제한","verified":"PASS(WAF-본문확인제한)","checkedAt":"2027-01-02"},{"id":"m02","cat":"calc","org":"EBS(교육부·17개 시도교육청)","title":"EBSMath","desc":"초등부터 고등까지 수학 개념 영상·웹툰·게임·문제를 무료로 제공. 연산이 막힌 아이에게 개념 영상을 한 편 보여 주기 좋습니다.","kw":"EBSMath EBS 수학 영상 웹툰 게임 초등 수학 개념 무료","ages":["초등 고","중등+"],"forms":["영상","웹진단·앱"],"login":"불필요","url":"https://www.ebsmath.co.kr/","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"m03","cat":"calc","org":"서울특별시교육청 서울학습도움센터","title":"서울학습도움센터 교과학습 자료 (기초쑥쑥 기본탄탄)","desc":"수학 기초쑥쑥 기본탄탄 단계별 교재(학생용·교사용)와 중학교 기본수학 활동지. 연산·개념 보충에 바로 출력해 씁니다.","kw":"서울 기초쑥쑥 기본탄탄 수학 교과학습 기초연산 중학교 기본수학","ages":["초등 저","초등 고","교사·보호자"],"forms":["자료실","PDF·자료집"],"login":"불필요","url":"https://s-iam.sen.go.kr/subjectData/getList.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"m04","cat":"calc","org":"경상남도교육청","title":"아이좋아 기초수학 1학년","desc":"수학 교과 단원별 진단-보정 자료. 1학년 수 개념과 연산이 흔들릴 때 단원별로 골라 지도합니다.","kw":"아이좋아 기초수학 1학년 경남 진단 보정 기초연산","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.gne.go.kr/user/bbs/BD_selectBbs.do?q_bbsDocNo=1203857&q_bbsSn=1464","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"m05","cat":"calc","org":"제주특별자치도교육청","title":"수감각 Plus 하다 수연산 자료 — 수(1학년 1학기)","desc":"수 개념 형성과 기초연산 지도를 위한 학생용 자료(수·덧셈·뺄셈·곱셈 4권 구성, 교사용 별도). 수 감각이 약한 아이에게 단계적으로 씁니다.","kw":"수감각 플러스 하다 수연산 제주 1학년 덧셈 뺄셈 곱셈 기초연산","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.jje.go.kr/board/view.jje?boardId=BBS_0000617&dataSid=1315581&menuCd=DOM_000000104001015000&paging=ok&startPage=2","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"m06","cat":"calc","org":"강원특별자치도교육청","title":"글이 술술 셈이 술술 (술술 셈하기)","desc":"읽기 유창성과 함께 수 연산 유창성(셈하기)을 연습하는 강원교육청 플랫폼. 연산 속도와 정확성을 함께 봅니다.","kw":"술술 셈하기 연산 유창성 강원 글이 술술 셈이 술술 수학","ages":["초등 저","초등 고","교사·보호자"],"forms":["웹진단·앱"],"login":"필요","url":"https://sulsul.gwe.go.kr/","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"s01","cat":"wordmath","org":"경기도교육청","title":"2025 사고력과 문제해결력을 신장하는 초등 논술형 평가 예시자료","desc":"1~6학년 국어·수학 논술형(서술형) 평가 예시와 채점기준표. 문장제를 '풀이 과정을 말하고 쓰는' 활동으로 바꿀 때 참고합니다.","kw":"경기 논술형 평가 예시자료 서술형 문장제 문제해결 사고력 수학 초등","ages":["초등 저","초등 고","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10961&nttSn=1056733","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"s02","cat":"wordmath","org":"국립특수교육원 에듀에이블","title":"에듀에이블 교과별 학습자료 — 수학 (문제해결 신장 프로그램·수학사전)","desc":"초1~2 사칙연산 문장제 4단계 '문제해결 신장 프로그램', 초등학생용 수학사전, 수학으로 말해요 활동지가 모여 있습니다. 문장제 어휘와 문제 이해를 같이 다룰 때 좋습니다.","kw":"국립특수교육원 에듀에이블 문제해결 신장 프로그램 문장제 수학사전 수학으로 말해요","ages":["초등 저","초등 고","교사·보호자"],"forms":["자료실","PDF·자료집"],"login":"필요","url":"https://www.nise.go.kr/boardCnts/list.do?boardID=107&m=030204&s=eduable","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"s03","cat":"wordmath","org":"서울특별시교육청","title":"초등 수리력 성장 나침반","desc":"수리력 관련 기존 자료를 영역·주제별로 정리하고 에듀테크 도구까지 연결한 자료집. 수 감각·연산·문제해결 지도 자료를 고를 때 씁니다.","kw":"서울 수리력 성장 나침반 수리력 자료집 에듀테크 수학","ages":["교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://buseo.sen.go.kr/buseo/bu28/user/bbs/BD_selectBbs.do?q_bbsDocNo=20250218101623502&q_bbsSn=1454","note":"첨부 PDF 열람 비밀번호 2025 안내","verified":"PASS","checkedAt":"2027-01-02"},{"id":"s04","cat":"wordmath","org":"한국과학창의재단","title":"ASKMATH (수학교육정책사이트)","desc":"수학학습 진단, 수다학 영상('문장제 문제가 어려운 초1' 등), 교수학습자료를 제공. 문장제를 어려워하는 아이의 수학 감정과 학습 습관을 함께 살핍니다.","kw":"ASKMath 애스크매스 한국과학창의재단 수다학 수학학습진단 문장제 문제해결","ages":["초등 고","중등+","교사·보호자"],"forms":["웹진단·앱","영상","자료실"],"login":"불필요","url":"https://askmath.kosac.re.kr/main.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"s05","cat":"wordmath","org":"서울특별시교육청 초등교육과","title":"생각을 키우는 교실 — 서·논술형 평가문항 자료(3~6학년)","desc":"3년간 실천연구팀이 만든 서·논술형 평가문항을 2022 개정 교육과정 성취기준에 맞춰 정리한 학년별 PDF. 서술형 문장제 연습에 활용합니다.","kw":"서울 생각을 키우는 교실 서논술형 평가문항 서술형 수학 3학년 4학년 5학년 6학년","ages":["초등 고","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://buseo.sen.go.kr/buseo/bu12/user/bbs/BD_selectBbs.do?q_bbsDocNo=20260518082224155&q_bbsSn=1266","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e01","cat":"sel","org":"교육부 사회정서성장지원과 (함께학교)","title":"한국형 사회정서교육 프로그램 — 초등 저학년 (교사용 지도서·학생용 워크북)","desc":"자기감정 인식·관리, 관계, 공동체 가치, 정신건강을 다루는 6차시 프로그램. 감정 어휘와 상호작용 지도에 그대로 쓸 수 있습니다.","kw":"사회정서교육 한국형 사회정서 초등 저학년 워크북 지도서 교육부 함께학교 SEL 마음","ages":["초등 저","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.togetherschool.go.kr/togetherTalkTalk/shareInformation/detailView?pstId=80917","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e02","cat":"sel","org":"교육부 사회정서성장지원과 (함께학교)","title":"한국형 사회정서교육 프로그램 — 초등 고학년 (교사용 지도서·학생용 워크북)","desc":"초등 고학년용 사회정서교육 6차시와 교수용 PPT. 학급·그룹 수업의 감정·관계 주제로 바로 활용합니다.","kw":"사회정서교육 한국형 사회정서 초등 고학년 워크북 지도서 PPT 교육부 함께학교","ages":["초등 고","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.togetherschool.go.kr/togetherTalkTalk/shareInformation/detailView?pstId=80927","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e03","cat":"sel","org":"제주특별자치도교육청 정서회복과","title":"한국형 사회정서교육 프로그램 자료 (초등 저·고학년)","desc":"교육부 보급 사회정서교육 지도서·워크북을 제주교육청 자료실에서도 내려받을 수 있습니다.","kw":"제주 사회정서교육 정서회복과 한국형 사회정서 자료실 정신건강","ages":["초등 저","초등 고","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.jje.go.kr/health/board/view.jje?boardId=BBS_0000692&dataSid=1306432&menuCd=DOM_000000809002000000&orderBy=REGISTER_DATE+DESC&paging=ok&startPage=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e04","cat":"sel","org":"서울특별시교육청 서울학습도움센터","title":"경계선 지능 학생 지원 가이드북 Ⅰ·Ⅱ / 학습비타민A(사회정서)","desc":"경계선 지능 가이드북, 사회정서 교재 '학습비타민A', 난독·난산·경계선 지능 선별 체크리스트가 함께 있는 게시판입니다.","kw":"경계선지능 가이드북 학습비타민 사회정서 선별 체크리스트 서울 느린학습자","ages":["교사·보호자","초등 저","초등 고","중등+"],"forms":["자료실","PDF·자료집"],"login":"불필요","url":"https://s-iam.sen.go.kr/etc/getList.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e05","cat":"sel","org":"인천광역시교육청 기초학력지원센터","title":"경계선지능(느린학습자) 지원 안내","desc":"경계선 지능의 개념, 선별→심층진단→맞춤지원(30회기) 절차를 정리. 교사·보호자에게 지원 체계를 설명할 때 근거 자료가 됩니다.","kw":"인천 경계선지능 느린학습자 선별 심층진단 맞춤지원 기초학력지원센터","ages":["교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://www.ice-basics.kr/page/page8","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e06","cat":"sel","org":"부산광역시교육청 학력개발원 부산기초학력지원센터","title":"부산기초학력지원센터 게시판 (경계선지능 학부모 연수 자료)","desc":"경계선지능 학생 지원 학부모 연수 자료와 난독증·난산증·느린 학습자의 정의 안내. 보호자 상담 때 설명 자료로 쓰기 좋습니다.","kw":"부산 기초학력지원센터 경계선지능 학부모 연수 난독 난산 느린학습자","ages":["교사·보호자","중등+"],"forms":["자료실"],"login":"불필요","url":"https://home.pen.go.kr/academicdi/na/ntt/selectNttList.do?bbsId=4965&mi=16660","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"e07","cat":"sel","org":"교육부·KERIS 에듀넷","title":"에듀넷 사회정서교육 (ksee)","desc":"사회정서교육 소개·교육과정·학교급별 프로그램·영상콘텐츠·우수 실천사례를 모은 전용 스페이스. 학교와 가정에서 자유롭게 활용합니다.","kw":"에듀넷 사회정서교육 ksee 교육부 사회정서 프로그램 영상 사례","ages":["교사·보호자","초등 저","초등 고","중등+"],"forms":["자료실","영상"],"login":"확인 필요","url":"https://ksee.edunet.net/","note":"해외 IP 차단(WAF)으로 본문 확인 제한","verified":"PASS(WAF-본문확인제한)","checkedAt":"2027-01-02"},{"id":"d01","cat":"dyslexia","org":"국립특수교육원","title":"학습장애학생 교육지원 방안 (연구보고서)","desc":"난독을 포함한 학습장애 학생의 선별·진단·지원 체계를 다룬 국립특수교육원 연구보고서. 학교 차원 지원 계획을 세울 때 참고합니다.","kw":"국립특수교육원 학습장애 난독 연구보고서 교육지원 방안","ages":["교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.nise.go.kr/boardCnts/view.do?boardID=137&boardSeq=705143&lev=0&m=010101&opType=N&page=1&s=nise&statusYN=W","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"d02","cat":"dyslexia","org":"인천광역시교육청 기초학력지원센터","title":"난독증 진단과 지도 가이드북(입문용) · 센터 자료실","desc":"난독증의 원인(음운인식 결함)과 진단·지도 5요소, 음운인식 지도 예시까지 담은 입문 가이드. 학부모·교사 설명용으로도 좋습니다.","kw":"인천 난독증 진단 지도 가이드북 입문용 음운인식 파닉스 유창성 어휘 읽기이해 자료실","ages":["교사·보호자"],"forms":["PDF·자료집","자료실"],"login":"불필요","url":"https://www.ice-basics.kr/bbs/board4","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"d03","cat":"dyslexia","org":"국립특수교육원 에듀에이블","title":"에듀에이블 (장애학생 교수·학습 지원)","desc":"장애학생 교수학습 자료, 멀티미디어북, 에듀테크(보조공학), 장애공감 콘텐츠를 모은 국립특수교육원 포털. 일부 메뉴는 교원 인증 후 열람합니다.","kw":"국립특수교육원 에듀에이블 장애학생 교수학습 특수교육 멀티미디어북 보조공학","ages":["교사·보호자"],"forms":["자료실"],"login":"필요","url":"https://www.nise.go.kr/main.do?s=eduable","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"d04","cat":"dyslexia","org":"경기도교육청","title":"읽기곤란(난독증) 인식개선 홍보자료 (학부모·교사용)","desc":"난독증의 정의·원인·특징·지원 방법을 담은 리플릿형·카드뉴스형 자료. 보호자에게 난독을 처음 설명할 때 건네기 좋습니다.","kw":"경기 난독증 읽기곤란 인식개선 홍보자료 리플릿 카드뉴스 학부모 교사","ages":["교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10961&nttSn=1020685","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"d05","cat":"dyslexia","org":"경기도의정부교육지원청","title":"2026 읽기곤란(난독증) 학생 지원 사업 및 선별검사지 안내","desc":"읽기학습특성 체크리스트·학습저해요인 검사 등 가정에서도 쓸 수 있는 선별검사지와 지원 절차를 안내합니다.","kw":"의정부 읽기곤란 난독증 선별검사지 읽기학습특성 체크리스트 지원 사업","ages":["교사·보호자","초등 저","초등 고"],"forms":["PDF·자료집","자료실"],"login":"불필요","url":"https://www.goeujb.kr/songhyun-h/na/ntt/selectNttInfo.do?bbsId=4509&mi=7678&nttSn=1106839","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a01","cat":"aac","org":"한국보완대체의사소통학회","title":"한국형 AAC 상징 검색 시스템 (KAAC Symbols Search)","desc":"약 1만 개 한국형 AAC 상징을 주제별로 검색·모아서 프린트하는 시스템. 개인·비상업 목적은 무료이며, 출처 표기 규칙을 확인하세요.","kw":"AAC 상징 KAAC 한국형 AAC 상징 검색 그림상징 프린트 의사소통 한국보완대체의사소통학회","ages":["교사·보호자","미취학","초등 저","초등 고"],"forms":["웹진단·앱","자료실"],"login":"필요","url":"http://symbol.ksaac.or.kr/introduction.jsp","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a02","cat":"aac","org":"경기도재활공학서비스연구지원센터","title":"스마트 AAC (그림형·문자형·키보드형 무료 앱)","desc":"그림이나 글자를 입력하면 음성으로 출력해 주는 무료 안드로이드 AAC 앱 안내. 입력 방식(셀 이동·스캐닝)을 기기 특성에 맞춰 고를 수 있습니다.","kw":"스마트 AAC 스마트AAC 무료 앱 안드로이드 그림형 문자형 키보드형 스캐닝 TTS","ages":["교사·보호자","미취학","초등 저","초등 고"],"forms":["웹진단·앱"],"login":"불필요","url":"https://smartaac.or.kr/appguide/smartaac","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a03","cat":"aac","org":"경기도재활공학서비스연구지원센터·경기도보조기기센터","title":"AAC Board Maker (AAC 그림판 제작 플랫폼)","desc":"공유 상징 5,000여 개로 온라인에서 AAC 그림판(자유형·표형·기기형)을 만들어 인쇄하는 비영리 플랫폼. 개인은 무료로 씁니다.","kw":"AAC 그림판 보완대체의사소통판 제작 플랫폼 AAC Board Maker 상징 의사소통판 인쇄","ages":["교사·보호자"],"forms":["웹진단·앱"],"login":"확인 필요","url":"https://www.aacmaker.or.kr/introduce","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a04","cat":"aac","org":"경기도재활공학서비스연구지원센터·경기도보조기기센터","title":"AAC Board Maker 교육자료 (위톡AAC 사용법·그림판 제작 안내)","desc":"위톡AAC 주요 기능과 사용법, AAC 기기(퀵토커), 그림판 제작 플랫폼 활용 교육 자료를 영상·문서로 모았습니다.","kw":"AAC 교육자료 위톡AAC 사용법 퀵토커 그림판 제작 활용 교육","ages":["교사·보호자"],"forms":["자료실","영상"],"login":"불필요","url":"https://www.aacmaker.or.kr/board/study","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a05","cat":"aac","org":"충청북도특수교육원","title":"AAC 카드(그림상징 일러스트) — 초등 특수학급 참고자료","desc":"국립특수교육원 에듀에이블 자료를 바탕으로 만든 AAC 카드(그림상징 일러스트) 묶음. 수업 지원 목적 자료로 바로 출력해 씁니다.","kw":"충북특수교육원 AAC 카드 그림상징 일러스트 특수학급 의사소통 카드","ages":["교사·보호자","초등 저","초등 고"],"forms":["PDF·자료집"],"login":"불필요","url":"https://sp.cbe.go.kr/home/sub.php?menukey=811&mod=view&no=1945146&page=1","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a06","cat":"aac","org":"국립재활원 중앙보조기기센터 (보건복지부)","title":"중앙보조기기센터 (보조기기 맞춤 검색·지원 안내)","desc":"장애유형·연령·자격 조건별 보조기기 맞춤 검색과 전국 보조기기센터 연결. 의사소통 보조기기(AAC 기기) 지원사업도 확인합니다.","kw":"중앙보조기기센터 knat 국립재활원 보조기기 맞춤검색 지원사업 의사소통 보조기기 AAC","ages":["교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://www.knat.go.kr/knw/","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a07","cat":"aac","org":"국립특수교육원 국가장애인평생교육진흥센터(평생배움세상)","title":"위톡 자료 목록 (그림상징카드·활용 안내·매뉴얼)","desc":"국립특수교육원이 만든 AAC 앱 '위톡'의 그림상징카드, 어휘 목록, 활용 안내자료, 리플릿을 내려받는 게시판입니다.","kw":"위톡 위톡AAC 그림상징카드 그림상징 어휘 매뉴얼 국립특수교육원 평생배움세상","ages":["교사·보호자"],"forms":["자료실","PDF·자료집"],"login":"불필요","url":"https://www.nise.go.kr/lifelong/boardCnts/list.do?boardID=531&m=0107&s=lifelong","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a08","cat":"aac","org":"국립특수교육원 국가장애인평생교육진흥센터(평생배움세상)","title":"[발달장애] AAC 그림상징 400 — 기초문해교육","desc":"발달장애인 기초문해교육용 AAC 그림상징 400개 어휘 목록과 보드 예시를 담은 소책자. 핵심 어휘로 AAC판을 설계할 때 참고합니다.","kw":"AAC 그림상징 400 발달장애 기초문해 어휘 보드 예시 국립특수교육원","ages":["교사·보호자","중등+"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.nise.go.kr/lifelong/boardCnts/view.do?boardID=460&boardSeq=704851&lev=0&m=0103&opType=N&page=1&s=lifelong&searchType=null&statusYN=W","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a09","cat":"aac","org":"엔씨문화재단 (비영리 무료)","title":"나의AAC (무료 AAC 앱·상황판 공유)","desc":"그림·글자로 말하는 무료 AAC 앱과 상황판 공유, 특수교육 현장 수업 자료집. 국립특수교육원 장애자녀 부모지원 사이트에서도 안내하는 앱입니다.","kw":"나의AAC myaac 무료 AAC 앱 상황판 공유 엔씨문화재단 특수교육","ages":["교사·보호자","미취학","초등 저","초등 고","중등+"],"forms":["웹진단·앱"],"login":"불필요","url":"https://www.myaac.or.kr","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"a10","cat":"aac","org":"국립재활원 (보건복지부)","title":"국립재활원 보조기기 정보 포털 (나에게 맞는 보조기기 찾기)","desc":"장애유형·연령·경제상태에 맞는 보조기기와 지원사업을 찾아 주는 정보포털. 중앙보조기기센터 검색으로 연결됩니다.","kw":"국립재활원 보조기기 찾기 지원사업 중앙보조기기센터 보조공학","ages":["교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://nrc.go.kr/portal/html/content.do?depth=ws&menu_cd=08_04","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"c01","cat":"cognition","org":"서울특별시교육청 서울학습도움센터","title":"서울학습도움센터 학습전략 자료","desc":"방학 학습관리 캠프 '한 걸음 더' 학습지와 매뉴얼 등 학습 습관·계획·실행 기능을 돕는 자료. 과제 수행이 느린 아이의 루틴 잡기에 씁니다.","kw":"학습전략 학습습관 방학 학습관리 캠프 실행기능 계획 서울학습도움센터","ages":["초등 저","초등 고","교사·보호자"],"forms":["자료실","PDF·자료집"],"login":"불필요","url":"https://s-iam.sen.go.kr/tactic/getList.do","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"c02","cat":"cognition","org":"경기도교육청","title":"초등 기본학력 평가 결과 활용 학습지원전략","desc":"평가 결과를 어떻게 학습 지원 계획으로 바꿀지 정리한 자료. 아이의 오답 양상에서 지원 우선순위를 잡을 때 참고합니다.","kw":"경기 기본학력 평가 결과 학습지원전략 초등 학습지원","ages":["교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10961&nttSn=2340745","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"c03","cat":"cognition","org":"국가정신건강정보포털 (보건복지부·국립정신건강센터)","title":"주의력결핍 과잉행동장애(ADHD) — 질환 정보","desc":"ADHD의 정의·원인·진단기준·치료(약물·행동치료·부모훈련)를 정리. 주의집중과 실행기능이 흔들리는 아이의 보호자 상담에 근거가 됩니다.","kw":"ADHD 주의력결핍 과잉행동 주의집중 실행기능 국가정신건강정보포털 국립정신건강센터","ages":["교사·보호자","미취학","초등 저","초등 고"],"forms":["자료실"],"login":"불필요","url":"https://mentalhealth.go.kr/portal/disease/diseaseDetail.do?dissId=16","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"c04","cat":"cognition","org":"보건복지부 국립정신건강센터","title":"국립정신건강센터","desc":"아동·청소년 정신건강 정보와 공공 정신건강 서비스를 안내하는 국가기관 포털.","kw":"국립정신건강센터 아동청소년 정신건강 상담 정보","ages":["교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://www.ncmh.go.kr/","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"c05","cat":"cognition","org":"중앙육아종합지원센터 (경기도육아종합지원센터)","title":"부모를 위한 한눈에 보는 영유아발달지원 가이드북","desc":"영유아 발달 지연의 징후, 발달선별검사, 기관·치료 연계를 한눈에 정리한 보호자용 가이드북.","kw":"영유아 발달지원 가이드북 발달 지연 발달선별검사 육아종합지원센터 부모","ages":["미취학","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://central.childcare.go.kr/ccef/community/data/DataSl.jsp?BBSGB=50&BID=96004&flag=Sl","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"c06","cat":"cognition","org":"국가건강정보포털 (질병관리청)","title":"정상소아의 성장(발달) — 언어·인지 발달 이정표","desc":"연령별 성장과 발달(언어·인지·사회성) 이정표를 정리한 국가건강정보포털 문서. 발달 지연을 의심할 때 기준점으로 봅니다.","kw":"정상소아 성장 발달 이정표 언어발달 인지발달 질병관리청 국가건강정보포털","ages":["미취학","교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6485","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"p01","cat":"speech","org":"국가건강정보포털 (질병관리청)","title":"언어장애 — 아동 언어장애의 진단과 치료","desc":"언어발달장애·조음발달장애·유창성장애의 정의, 연령별 발달 과정, 검사(UTAP·APAC 등), 조음·음운 치료와 부모교육까지 정리한 최신 개정 문서.","kw":"아동 언어장애 언어발달장애 조음발달장애 유창성장애 언어치료 조음 음운 부모교육 질병관리청","ages":["교사·보호자","미취학","초등 저"],"forms":["자료실"],"login":"불필요","url":"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6874","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"p02","cat":"speech","org":"국립재활원 재활병원","title":"소아 언어치료 (검사도구·조음음운 중재 안내)","desc":"SELSI·PRES·REVT·UTAP2·APAC 등 검사도구와 호흡-발성, 조음음운, 수용·표현언어 중재 범위를 안내합니다.","kw":"국립재활원 소아 언어치료 검사도구 SELSI PRES REVT UTAP APAC 조음음운 수용 표현","ages":["교사·보호자","미취학","초등 저"],"forms":["자료실"],"login":"불필요","url":"https://nrc.go.kr/hospital/html/content.do?depth=pr&menu_cd=02_05_05_03","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"p03","cat":"speech","org":"부산광역시육아종합지원센터","title":"언어발달과 놀이법 1 — 영유아기 언어발달의 시작","desc":"0~1세 옹알이부터 2~5세 문장 형성까지 연령별 언어발달과 부모의 반응적 상호작용법을 언어치료사가 정리한 연재글입니다.","kw":"부산 육아종합지원센터 언어발달 놀이법 영유아기 언어발달 옹알이 첫단어 상호작용","ages":["미취학","교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://busan.childcare.go.kr/ccef/community/data/DataImgSl.jsp?BBSGB=550&BID=440267&flag=Sl","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"p04","cat":"speech","org":"부산광역시육아종합지원센터","title":"우리아이 마음 이야기 — 언어발달과 놀이법 시리즈(1~5편)","desc":"언어발달의 시작, 일상 대화법, 연령별 놀이 전략, 그림책 활용까지 5편 시리즈. 보호자에게 그대로 보내 줄 수 있는 글입니다.","kw":"언어발달과 놀이법 시리즈 일상 대화법 놀이로 키우는 언어 그림책 활용 부산","ages":["미취학","교사·보호자"],"forms":["자료실"],"login":"불필요","url":"https://busan.childcare.go.kr/ccef/community/data/DataImgSlPL.jsp?BBSGB=550","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"p05","cat":"speech","org":"국립특수교육원 (현장특수교육 웹진)","title":"중도·중복장애학생 의사소통 교수·학습 자료 — 언어기초(조음·발성·구강운동)","desc":"호흡·발성·구강 운동(혀·입술) 활동과 수용·표현 언어 지도 아이디어를 담은 국립특수교육원 자료 해설. 구어 전 단계 아이의 초기 조음 자극에 참고합니다.","kw":"중도중복 의사소통 교수학습 자료 언어기초 호흡 발성 구강운동 조음 국립특수교육원","ages":["교사·보호자","미취학","초등 저"],"forms":["자료실"],"login":"불필요","url":"https://www.nise.go.kr/jsp/field/2015-2/05.jsp","note":"","verified":"PASS","checkedAt":"2027-01-02"},{"id":"p06","cat":"speech","org":"경기도북부육아종합지원센터 (중앙육아종합지원센터 자료실)","title":"경기북부육아종합지원센터 언어치료 사례집","desc":"연령별 수용·표현언어 체크리스트와 말이 늦는 아이, 발음이 부정확한 아이, 말을 더듬는 아이의 사례별 지도법을 담은 PDF.","kw":"경기북부 육아종합지원센터 언어치료 사례집 언어발달 체크리스트 발음 말더듬 언어지연","ages":["미취학","교사·보호자"],"forms":["PDF·자료집"],"login":"불필요","url":"https://central.childcare.go.kr/ccef/community/common/DownloadBoardFile.jsp?ATCHMNFLSEQ=1&BBSGB=50&BID=84896","note":"","verified":"PASS","checkedAt":"2027-01-02"}],"stats":{"total":61,"cats":10,"pass":59,"waf":2,"needLogin":6,"checkLogin":2}}</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("hubData").textContent);
+  var STORE_KEY = "eduHub_v1";
+  var items = DATA.items, cats = DATA.cats, AGES = DATA.ages, FORMS = DATA.forms;
+  var catById = {}; cats.forEach(function(c){ catById[c.id] = c; });
+  var itemById = {}; items.forEach(function(it){ itemById[it.id] = it; });
+
+  function loadStore(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if(!o || typeof o !== "object") o = {};
+      if(!Array.isArray(o.favorites)) o.favorites = [];
+      if(!Array.isArray(o.recent)) o.recent = [];
+      if(!Array.isArray(o.notes)) o.notes = [];
+      return o;
+    }catch(e){ return {favorites:[], recent:[], notes:[]}; }
+  }
+  function saveStore(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){} }
+  var store = loadStore();
+  store.favorites = store.favorites.filter(function(id){ return !!itemById[id]; });
+  store.recent = store.recent.filter(function(id){ return !!itemById[id]; });
+
+  var state = { cat: "all", q: "", ages: [], forms: [] };
+
+  /* ---------- build tabs & chips ---------- */
+  var tabsEl = document.getElementById("tabs");
+  function buildTabs(){
+    var counts = { all: items.length, fav: store.favorites.length };
+    cats.forEach(function(c){ counts[c.id] = items.filter(function(it){ return it.cat === c.id; }).length; });
+    var defs = [{id:"all", label:"전체", icon:"✦"}].concat(cats.map(function(c){ return {id:c.id, label:c.label, icon:c.icon}; })).concat([{id:"fav", label:"즐겨찾기", icon:"⭐", fav:true}]);
+    tabsEl.innerHTML = "";
+    defs.forEach(function(d){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tab" + (d.fav ? " fav" : "");
+      b.setAttribute("role", "tab"); b.dataset.cat = d.id;
+      b.setAttribute("aria-selected", state.cat === d.id ? "true" : "false");
+      b.innerHTML = '<span class="ic" aria-hidden="true">' + d.icon + '</span><span>' + d.label + '</span><span class="cnt" data-cnt="' + d.id + '">' + (counts[d.id]||0) + '</span>';
+      b.addEventListener("click", function(){ state.cat = d.id; buildTabs(); render(); });
+      tabsEl.appendChild(b);
+    });
+  }
+  function updateTabCounts(){
+    var counts = { all: items.length, fav: store.favorites.length };
+    cats.forEach(function(c){ counts[c.id] = items.filter(function(it){ return it.cat === c.id; }).length; });
+    tabsEl.querySelectorAll(".cnt").forEach(function(el){ el.textContent = counts[el.dataset.cnt] || 0; });
+    tabsEl.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", state.cat === b.dataset.cat ? "true" : "false"); });
+  }
+
+  function buildChips(){
+    var filterEl = document.getElementById("filters");
+    filterEl.querySelectorAll(".chip").forEach(function(c){ c.remove(); });
+    [["ages", AGES, "ages"], ["forms", FORMS, "forms"]].forEach(function(def){
+      var group = filterEl.querySelector('.fgroup[data-group="' + def[0] + '"]');
+      def[1].forEach(function(v){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.dataset.group = def[2]; b.dataset.val = v;
+        b.setAttribute("aria-pressed", state[def[2]].indexOf(v) >= 0 ? "true" : "false");
+        b.textContent = v;
+        b.addEventListener("click", function(){
+          var arr = state[def[2]]; var i = arr.indexOf(v);
+          if(i >= 0) arr.splice(i, 1); else arr.push(v);
+          b.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
+          render();
+        });
+        group.appendChild(b);
+      });
+    });
+  }
+
+  /* ---------- filtering ---------- */
+  function norm(s){ return (s||"").toLowerCase().replace(/\s+/g, ""); }
+  function matches(it, q){
+    if(!q) return true;
+    var hay = norm([it.title, it.org, it.desc, it.kw, catById[it.cat].label, it.ages.join(" "), it.forms.join(" ")].join(" "));
+    return q.split(/[\s,]+/).filter(Boolean).every(function(tok){ return hay.indexOf(tok) >= 0; });
+  }
+  function visibleItems(){
+    var q = norm(state.q);
+    return items.filter(function(it){
+      if(state.cat === "fav"){ if(store.favorites.indexOf(it.id) < 0) return false; }
+      else if(state.cat !== "all"){ if(it.cat !== state.cat) return false; }
+      if(state.ages.length && !state.ages.some(function(a){ return it.ages.indexOf(a) >= 0; })) return false;
+      if(state.forms.length && !state.forms.some(function(f){ return it.forms.indexOf(f) >= 0; })) return false;
+      return matches(it, q);
+    });
+  }
+
+  /* ---------- render ---------- */
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function loginBadge(login){
+    if(login === "불필요") return '<span class="mini login-no">로그인 불필요</span>';
+    if(login === "필요") return '<span class="mini login-yes">로그인 필요</span>';
+    return '<span class="mini login-chk">로그인 확인 필요</span>';
+  }
+  function cardHTML(it){
+    var c = catById[it.cat];
+    var isFav = store.favorites.indexOf(it.id) >= 0;
+    var bg = "background:" + hexA(c.color, .12) + ";color:" + c.color + ";border:1px solid " + hexA(c.color, .25);
+    var note = it.note ? '<p class="card-note">ℹ ' + esc(it.note) + '</p>' : "";
+    var tags = it.ages.concat(it.forms).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+    return '<article class="card" data-id="' + it.id + '" data-cat="' + it.cat + '">' +
+      '<div class="card-top"><span class="badge" style="' + bg + '"><span class="ic" aria-hidden="true">' + c.icon + '</span>' + esc(c.label) + '</span><span class="org">' + esc(it.org) + '</span></div>' +
+      '<button class="star" type="button" data-fav="' + it.id + '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' + esc(it.title) + ' 즐겨찾기 ' + (isFav ? "해제" : "추가") + '">' + (isFav ? "★" : "☆") + '</button>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      '<p class="desc">' + esc(it.desc) + '</p>' +
+      note +
+      '<div class="tags">' + tags + '</div>' +
+      '<div class="card-foot"><div class="badges"><span class="mini free">무료</span>' + loginBadge(it.login) + '</div>' +
+      '<a class="open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" data-open="' + it.id + '">공식 페이지 열기 <span class="arrow" aria-hidden="true">↗</span></a></div>' +
+    '</article>';
+  }
+  function hexA(hex, a){
+    var h = hex.replace("#",""); var n = parseInt(h, 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+
+  var grid = document.getElementById("grid");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("count");
+  var listTitle = document.getElementById("listTitle");
+  var resetBtn = document.getElementById("reset");
+
+  function currentTitle(){
+    var parts = [];
+    parts.push(state.cat === "all" ? "전체 자료" : (state.cat === "fav" ? "⭐ 즐겨찾기" : catById[state.cat].label));
+    if(state.q.trim()) parts.push("'" + state.q.trim() + "' 검색");
+    if(state.ages.length) parts.push("대상: " + state.ages.join("·"));
+    if(state.forms.length) parts.push("형태: " + state.forms.join("·"));
+    return parts.join(" · ");
+  }
+
+  function render(){
+    var list = visibleItems();
+    grid.innerHTML = list.map(cardHTML).join("");
+    emptyEl.classList.toggle("show", list.length === 0);
+    listTitle.textContent = currentTitle();
+    countEl.textContent = list.length + " / " + items.length + "개";
+    var dirty = state.q.trim() || state.ages.length || state.forms.length || state.cat !== "all";
+    resetBtn.classList.toggle("show", !!dirty);
+    updateTabCounts();
+    renderRecent();
+    buildPrint();
+  }
+
+  /* ---------- events (delegated) ---------- */
+  grid.addEventListener("click", function(e){
+    var star = e.target.closest("[data-fav]");
+    if(star){
+      var id = star.dataset.fav; var i = store.favorites.indexOf(id);
+      if(i >= 0) store.favorites.splice(i, 1); else store.favorites.push(id);
+      saveStore();
+      star.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
+      star.textContent = i >= 0 ? "☆" : "★";
+      star.setAttribute("aria-label", itemById[id].title + " 즐겨찾기 " + (i >= 0 ? "추가" : "해제"));
+      updateTabCounts();
+      if(state.cat === "fav") render();
+      return;
+    }
+    var open = e.target.closest("[data-open]");
+    if(open){ recordRecent(open.dataset.open); }
+  });
+
+  function recordRecent(id){
+    var i = store.recent.indexOf(id);
+    if(i >= 0) store.recent.splice(i, 1);
+    store.recent.unshift(id);
+    if(store.recent.length > 8) store.recent = store.recent.slice(0, 8);
+    saveStore();
+    renderRecent();
+  }
+  function renderRecent(){
+    var el = document.getElementById("recent");
+    if(!store.recent.length){ el.classList.remove("show"); el.innerHTML = ""; return; }
+    el.classList.add("show");
+    el.innerHTML = '<span>최근 본 자료</span>' + store.recent.map(function(id){
+      var it = itemById[id];
+      return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" data-recent="' + id + '">' + esc(it.title) + '</a>';
+    }).join("");
+  }
+  document.getElementById("recent").addEventListener("click", function(e){
+    var a = e.target.closest("[data-recent]"); if(a) recordRecent(a.dataset.recent);
+  });
+
+  var qInput = document.getElementById("q");
+  var qClear = document.getElementById("qClear");
+  var qTimer = null;
+  qInput.addEventListener("input", function(){
+    qClear.classList.toggle("show", qInput.value.length > 0);
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ state.q = qInput.value; render(); }, 90);
+  });
+  qClear.addEventListener("click", function(){ qInput.value = ""; qClear.classList.remove("show"); state.q = ""; render(); qInput.focus(); });
+  resetBtn.addEventListener("click", function(){
+    state.q = ""; qInput.value = ""; qClear.classList.remove("show"); state.ages = []; state.forms = []; state.cat = "all"; buildTabs(); buildChips(); render();
+  });
+
+  /* ---------- notes ---------- */
+  var noteText = document.getElementById("noteText");
+  var notesList = document.getElementById("notesList");
+  var notesEmpty = document.getElementById("notesEmpty");
+  var noteFlash = document.getElementById("noteFlash");
+  function renderNotes(){
+    notesEmpty.style.display = store.notes.length ? "none" : "block";
+    notesList.innerHTML = store.notes.map(function(n, i){
+      return '<li><span class="when">' + esc(n.at || "") + '</span>' + esc(n.text) + '<button class="del" type="button" data-del="' + i + '" aria-label="메모 삭제">✕</button></li>';
+    }).join("");
+  }
+  document.getElementById("noteSave").addEventListener("click", function(){
+    var t = noteText.value.trim(); if(!t) { noteText.focus(); return; }
+    var d = new Date();
+    function p(n){ return (n<10?"0":"") + n; }
+    store.notes.unshift({ text: t, at: d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) });
+    saveStore(); noteText.value = ""; renderNotes();
+    noteFlash.classList.add("show"); setTimeout(function(){ noteFlash.classList.remove("show"); }, 1400);
+  });
+  notesList.addEventListener("click", function(e){
+    var b = e.target.closest("[data-del]"); if(!b) return;
+    store.notes.splice(+b.dataset.del, 1); saveStore(); renderNotes();
+  });
+
+  /* ---------- print ---------- */
+  function buildPrint(){
+    var list = visibleItems();
+    var scope = list.length ? list : items;
+    var d = new Date();
+    function p(n){ return (n<10?"0":"") + n; }
+    var today = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+    var rows = scope.map(function(it, i){
+      var fav = store.favorites.indexOf(it.id) >= 0 ? "★ " : "";
+      var c = catById[it.cat].label;
+      var login = it.login === "불필요" ? "로그인 불필요" : (it.login === "필요" ? "로그인 필요" : "로그인 확인 필요");
+      return '<tr><td>' + (i+1) + '</td><td>' + esc(c) + '</td><td>' + esc(it.org) + '</td><td>' + fav + esc(it.title) + '</td><td>무료·' + login + '</td><td class="url">' + esc(it.url) + '</td></tr>';
+    }).join("");
+    var title = "교육청·공공 무료자료 추천 링크 목록";
+    var scopeTxt = currentTitle();
+    document.getElementById("printArea").innerHTML =
+      '<h1>' + title + '</h1>' +
+      '<p class="pmeta">목록 범위: ' + esc(scopeTxt) + ' · ' + scope.length + '개</p>' +
+      '<p class="pmeta">출력일: ' + today + ' · 링크 검증 기준일: ' + '2027-01-02' + ' · 언어재활사를 위한 교육청 무료자료 허브</p>' +
+      '<p class="pnote">각 자료의 저작권은 발행 기관에 있습니다. 공식 페이지에서 이용 조건을 확인한 뒤 사용해 주세요. ★ 표시는 이 기기에서 즐겨찾기한 자료입니다.</p>' +
+      '<table><thead><tr><th style="width:5%">No</th><th style="width:13%">영역</th><th style="width:17%">기관</th><th style="width:27%">자료명</th><th style="width:13%">이용</th><th style="width:25%">주소</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="pfoot">※ 일부 자료는 기관 로그인(교사 인증 등)이 필요합니다. 출처: 각 시도교육청·교육부·국립특수교육원·공공기관 공식 누리집.</p>';
+  }
+  document.getElementById("printBtn").addEventListener("click", function(){ buildPrint(); window.print(); });
+  window.addEventListener("beforeprint", buildPrint);
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){ toTop.classList.toggle("show", window.scrollY > 420); }, {passive:true});
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); setTimeout(function(){ qInput.focus({preventScroll:true}); }, 350); });
+
+  /* ---------- init ---------- */
+  document.getElementById("heroMeta").innerHTML =
+    '<span class="pill">📚 수록 <strong>' + DATA.stats.total + '</strong>개</span>' +
+    '<span class="pill">🗂 <strong>' + DATA.stats.cats + '</strong>개 영역</span>' +
+    '<span class="pill">✅ 링크 검증 <strong>' + "2027-01-02" + '</strong></span>' +
+    '<span class="pill">🔒 <strong>완전 오프라인</strong> · 외부 CDN 없음</span>';
+  document.getElementById("verifyStats").textContent =
+    "총 " + DATA.stats.total + "개 URL — HTTP 200/정상 리다이렉트 " + DATA.stats.pass + "건, 해외 IP 차단(WAF)으로 본문 확인 제한 " + DATA.stats.waf + "건(교육부·기관 안내로 교차 확인)";
+  buildTabs(); buildChips(); renderNotes(); renderRecent(); render();
+})();
+</script>
+</body>
+</html>
